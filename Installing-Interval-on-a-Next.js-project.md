@@ -10,6 +10,8 @@ If your Next.js app doesn't have a custom server, you'll need to set up a separa
 
 Visit our [sample repo](https://github.com/interval/interval-nextjs) for an example of how to configure your project, or follow the instructions below.
 
+*note: this is not currently a public repo! replace with a zip download until public?*
+
 Because Interval requires running a persistent listener on a backend server, Interval does not work in serverless environnments such as [Vercel](https://vercel.com/solutions/nextjs).
 
 ## Installation
