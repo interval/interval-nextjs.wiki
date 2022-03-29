@@ -1,22 +1,21 @@
-# Installing Interval on a Next.js project
-
-Here's a short guide to installing [Interval](https://intervalkit.com) in a Next.js project.
-
-## Prerequisites
-
-In order to run Interval, your Next.js project must have a [custom server](https://nextjs.org/docs/advanced-features/custom-server). This is because Interval requires a persistent listener that runs on the backend of your site, which is not supported in the standard serverless Next.js setup.
-
-If your Next.js app doesn't have a custom server, you'll need to set up a separate Interval process to run alongside your dev server. 
+Here's a short guide to installing [Interval](https://intervalkit.com) in a Next.js project. 
 
 Visit our [sample repo](https://github.com/interval/interval-nextjs) for an example of how to configure your project, or follow the instructions below.
 
-*note: this is not currently a public repo! replace with a zip download until public?*
+## Prerequisites
 
-Because Interval requires running a persistent listener on a backend server, Interval does not work in serverless environnments such as [Vercel](https://vercel.com/solutions/nextjs).
+To allow you to write safe internal tools that you can ship quickly, we think it's wise to run your internal tools in a separate process from your web server. For example, we run our own tools using a web worker on [Render](https://render.com), which allows us to ship updates more frequently than we deploy to production.
+
+If you don't want to run your tools in a separate process, you can also attach Interval to a [custom server](https://nextjs.org/docs/advanced-features/custom-server), which is very easy to set up: simply add the Interval listener to your main [server file](https://github.com/vercel/next.js/blob/canary/examples/custom-server-typescript/server/index.ts).
+
+The main difference with integrating with your custom server is that it may require you to treat your internal tools with the same level of quality control as the rest of your app, because a bug in your internal tools could affect the runtime performance of your production app.
+
+_Note: because Interval requires running a persistent listener on a backend server, Interval does not work in serverless environnments such as [Vercel](https://vercel.com/solutions/nextjs)._
+
 
 ## Installation
 
-We recommend installing these packages for a nice development experience:
+To install Interval in your project, we recommend adding these packages for a nice development experience:
 
 - [ts-node](https://www.npmjs.com/package/ts-node) to execute TypeScript files without a compilation step
 - [nodemon](https://www.npmjs.com/package/nodemon) to watch your files and restart `ts-node` when changes are detected
@@ -116,11 +115,3 @@ npm run dev:interval # or npm run dev
 ```
 
 In production, be sure to run `start:interval` when your app restarts. As a reminder, the Interval listener must be running in order for your actions to show up in your Interval dashboard.
-
-## Projects with a custom server
-
-If your project already has a [custom server](https://nextjs.org/docs/advanced-features/custom-server), you can simply add the Interval listener to your main [server file](https://github.com/vercel/next.js/blob/canary/examples/custom-server-typescript/server/index.ts).
-
-For this to work, your server files must support modules and, if you'd like to use it, TypeScript. (Next.js already supports these, but we've seen some older projects where the backend server files do not.) 
-
-If your custom server doesn't support modules, follow the steps above to set up a separate Interval process that runs alongside your next app.
