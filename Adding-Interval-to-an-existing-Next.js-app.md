@@ -2,7 +2,7 @@ Here's a short guide to using [Interval](https://intervalkit.com) in a Next.js p
 
 If you prefer to work by example, check out [our Next.js starter sample project](https://github.com/interval/interval-nextjs) instead. Otherwise, read on!
 
-## Prerequisites
+## Picking your approach
 
 There are two primary approaches to integrating Interval into an existing Next.js app.
 
