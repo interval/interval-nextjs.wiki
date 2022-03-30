@@ -1,17 +1,24 @@
-Here's a short guide to installing [Interval](https://intervalkit.com) in a Next.js project. 
+Here's a short guide to using [Interval](https://intervalkit.com) in a Next.js project. 
 
-Visit our [sample repo](https://github.com/interval/interval-nextjs) for an example of how to configure your project, or follow the instructions below.
+If you prefer to work by example, check out [our Next.js starter sample project](https://github.com/interval/interval-nextjs) instead. Otherwise, read on!
 
 ## Prerequisites
 
-To allow you to write safe internal tools that you can ship quickly, we think it's wise to run your internal tools in a separate process from your web server. For example, we run our own tools using a web worker on [Render](https://render.com), which allows us to ship updates more frequently than we deploy to production.
+There are two primary approaches to integrating Interval into an existing Next.js app.
 
-If you don't want to run your tools in a separate process, you can also attach Interval to a [custom server](https://nextjs.org/docs/advanced-features/custom-server), which is very easy to set up: simply add the Interval listener to your main [server file](https://github.com/vercel/next.js/blob/canary/examples/custom-server-typescript/server/index.ts).
+### ⭐️ Same repo, different process (recommended!)
 
-The main difference with integrating with your custom server is that it may require you to treat your internal tools with the same level of quality control as the rest of your app, because a bug in your internal tools could affect the runtime performance of your production app.
+We recommend running your internal tools in a separate process from your user-facing app. This prevents any bugs in your internal tools from impacting your user-facing app. And as a result, this should give you confidence to ship updates to your internal tools on a quicker cadence.
 
-_Note: because Interval requires running a persistent listener on a backend server, Interval does not work in serverless environnments such as [Vercel](https://vercel.com/solutions/nextjs)._
+This is what we do ourselves. Even though our codebase is in a single repo, we run our own internal tools using a separate web worker on [Render](https://render.com).
 
+### Same repo, same process
+
+Interval can be run in the same process as your Next.js app if you're using a custom server [custom server](https://nextjs.org/docs/advanced-features/custom-server). To accomplish this, just import Interval, call `interval.listen()` and use like any other module in your project.
+
+A custom server is required for this approach, since serverless environments like [Vercel](https://vercel.com/solutions/nextjs) don't support our persistent listener model.
+
+Even if you have a custom server, we don't recommend this approach. Running your internal tools in the same process as your user-facing app means that bugs in your internal tools may impact that app.
 
 ## Installation
 
@@ -27,7 +34,10 @@ Add these packages to your project:
 ```bash
 yarn add -D nodemon ts-node tsc-alias tsconfig-paths concurrently
 yarn add "@interval/sdk@https://s3.us-west-1.wasabisys.com/interval-sdk/interval-sdk-v0.11.0.tgz"
-# or 
+```
+or...
+
+```bash
 npm i -D nodemon ts-node tsc-alias tsconfig-paths concurrently
 npm i "@interval/sdk@https://s3.us-west-1.wasabisys.com/interval-sdk/interval-sdk-v0.11.0.tgz"
 ```
