@@ -6,22 +6,20 @@ With that in mind, it's easy modify your Next.js codebase to include an Interval
 
 First, add these packages as development dependencies:
 
-- [ts-node](https://www.npmjs.com/package/ts-node) to execute TypeScript files without a compilation step
-- [nodemon](https://www.npmjs.com/package/nodemon) to watch your files and restart `ts-node` when changes are detected
-- [tsconfig-paths](https://www.npmjs.com/package/tsconfig-paths) (for development) and [tsc-alias](https://www.npmjs.com/package/tsc-alias) (for production) to make Next.js-style [module path aliases](https://nextjs.org/docs/advanced-features/module-path-aliases) work
-- [concurrently](https://www.npmjs.com/package/concurrently) (optional) to run both processes with a single command
+- [tsx](https://www.npmjs.com/package/tsx) to execute TypeScript files in development
+- [tsc-alias](https://www.npmjs.com/package/tsc-alias) to make Next.js-style [module path aliases](https://nextjs.org/docs/advanced-features/module-path-aliases) work in the productino build
 
 To add these packages and the Interval SDK to your project:
 
 ```bash
 yarn add @interval/sdk
-yarn add -D nodemon ts-node tsc-alias tsconfig-paths concurrently
+yarn add -D tsx tsc-alias
 ```
 or...
 
 ```bash
 npm i @interval/sdk
-npm i -D nodemon ts-node tsc-alias tsconfig-paths concurrently
+npm i -D tsx tsc-alias
 ```
 
 Next, create a `server` folder containing an `interval.ts` file:
@@ -61,8 +59,9 @@ We also recommend creating a separate `tsconfig.interval.json` file that extends
   "extends": "./tsconfig.json",
   "compilerOptions": {
     "module": "commonjs",
+    "noEmit": false,
     "outDir": "dist",
-    "noEmit": false
+    "rootDir": "./"
   },
   "include": ["server/**/*.ts"]
 }
@@ -73,9 +72,9 @@ Next, update your `package.json` with these scripts (be sure to update the paths
 ```js
 // package.json
 "scripts": {
-  "dev:interval": "nodemon --watch ./server/**/*.ts --exec ts-node ./server/interval.ts",
+  "dev:interval": "tsx watch server/interval.ts",
   "build:interval": "rm -Rf dist && tsc --project tsconfig.interval.json && tsc-alias -p tsconfig.interval.json",
-  "start:interval": "node dist/interval.js"
+  "start:interval": "node dist/server/interval.js"
   ...
 },
 ```
@@ -83,20 +82,8 @@ Next, update your `package.json` with these scripts (be sure to update the paths
 Here's what each of these commands does:
 
 - `dev:interval`: runs your TypeScript files and reloads the server when files in your `/server` folder change
-- `build:interval`: compiles your `/server` folder into `/dist` and converts aliased paths to relative paths
+- `build:interval`: compiles your TypeScript code into `/dist` and converts aliased paths to relative paths
 - `start:interval`: runs your compiled Interval files
-
-Feel free to modify these as needed. If your TypeScript config doesn't support module imports, you can update the dev script to read the alternate `tsconfig.interval.json` we created:
-
-```json
-"dev:interval": "nodemon --watch ./server/**/*.ts --exec ts-node -P ./tsconfig.interval.json ./server/interval.ts",
-```
-
-You may also optionally update your `dev` script to run Next and Interval concurrently:
-
-```json
-"dev": "concurrently \"next dev\" \"dev:interval\"",
-```
 
 Finally, to start your dev server:
 
