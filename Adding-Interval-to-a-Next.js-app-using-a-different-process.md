@@ -7,7 +7,7 @@ With that in mind, it's easy modify your Next.js codebase to include an Interval
 First, add these packages as development dependencies:
 
 - [tsx](https://www.npmjs.com/package/tsx) to execute TypeScript files in development
-- [tsc-alias](https://www.npmjs.com/package/tsc-alias) to make Next.js-style [module path aliases](https://nextjs.org/docs/advanced-features/module-path-aliases) work in the productino build
+- [tsc-alias](https://www.npmjs.com/package/tsc-alias) to make Next.js-style [module path aliases](https://nextjs.org/docs/advanced-features/module-path-aliases) work in the production build
 
 To add these packages and the Interval SDK to your project:
 
