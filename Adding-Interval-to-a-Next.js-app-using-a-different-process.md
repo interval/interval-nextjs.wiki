@@ -14,14 +14,14 @@ First, add these packages as development dependencies:
 To add these packages and the Interval SDK to your project:
 
 ```bash
+yarn add @interval/sdk
 yarn add -D nodemon ts-node tsc-alias tsconfig-paths concurrently
-yarn add "@interval/sdk@https://s3.us-west-1.wasabisys.com/interval-sdk/interval-sdk-v0.11.0.tgz"
 ```
 or...
 
 ```bash
+npm i @interval/sdk
 npm i -D nodemon ts-node tsc-alias tsconfig-paths concurrently
-npm i "@interval/sdk@https://s3.us-west-1.wasabisys.com/interval-sdk/interval-sdk-v0.11.0.tgz"
 ```
 
 Next, create a `server` folder containing an `interval.ts` file:
